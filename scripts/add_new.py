@@ -24,7 +24,7 @@ for vid,sp in spec.items():
     ud=info['upload_date']
     new.append({'id':vid,'title':sp['title'],'url':'https://www.youtube.com/watch?v='+vid,'thumbnail':'https://i.ytimg.com/vi/%s/hqdefault.jpg'%vid,'uploadDate':'%s-%s-%s'%(ud[:4],ud[4:6],ud[6:]),'durationSec':int(info['duration']),'summary':sp['summary'] if 'summary' in sp else sp['sum'],'quotes':qs,'transcript':re.sub(r'\s+',' ',' '.join(t for _,t in rows).replace('&gt;&gt;','>>'))})
     print(vid,len(sp['sum'].split()),'words')
-eps=sorted(new+d['episodes'],key=lambda e:e['uploadDate'],reverse=True)[:5]
+eps=sorted(new+d['episodes'],key=lambda e:e['uploadDate'],reverse=True)  # full archive: keep every episode
 d['episodes']=eps
 json.dump(d,open('data/episodes.json','w'),indent=2,ensure_ascii=False); open('data/episodes.json','a').write('\n')
 print([e['id'] for e in eps])
